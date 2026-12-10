@@ -204,7 +204,7 @@ public class ExtendsTagTest extends BaseInterpretingTest {
     assertThat(result.getErrors().get(0).getMessage())
       .contains("Error in `/errors/block-error.html` on line 16");
 
-    assertThat(result.getErrors().get(0).getSourceTemplate().isPresent());
+    assertThat(result.getErrors().get(0).getSourceTemplate()).isPresent();
     assertThat(result.getErrors().get(0).getSourceTemplate().get())
       .isEqualTo("/errors/block-error.html");
   }
@@ -222,7 +222,7 @@ public class ExtendsTagTest extends BaseInterpretingTest {
     assertThat(result.getErrors().get(0).getMessage())
       .contains("Error in `/errors/outside-block-error.html` on line 9");
 
-    assertThat(result.getErrors().get(0).getSourceTemplate().isPresent());
+    assertThat(result.getErrors().get(0).getSourceTemplate()).isPresent();
     assertThat(result.getErrors().get(0).getSourceTemplate().get())
       .isEqualTo("/errors/outside-block-error.html");
   }
@@ -240,7 +240,7 @@ public class ExtendsTagTest extends BaseInterpretingTest {
     assertThat(result.getErrors().get(0).getMessage())
       .contains("Error in `/errors/error.html` on line 5");
 
-    assertThat(result.getErrors().get(0).getSourceTemplate().isPresent());
+    assertThat(result.getErrors().get(0).getSourceTemplate()).isPresent();
     assertThat(result.getErrors().get(0).getSourceTemplate().get())
       .isEqualTo("/errors/error.html");
   }
