@@ -59,7 +59,7 @@ public class EagerCycleTagTest extends CycleTagTest {
       .stream()
       .filter(e -> ((TagToken) e.getToken()).getTagName().equals(tag.getName()))
       .findAny();
-    assertThat(maybeDeferredToken.isPresent());
+    assertThat(maybeDeferredToken).isPresent();
     assertThat(maybeDeferredToken.get().getToken().getImage())
       .isEqualTo("{% cycle 'item-1','item-2' %}");
   }

@@ -306,7 +306,7 @@ public class ImportTagTest extends BaseInterpretingTest {
     assertThat(result.getErrors().get(0).getMessage())
       .contains("Error in `tags/importtag/errors/file-with-error.jinja` on line 11");
 
-    assertThat(result.getErrors().get(0).getSourceTemplate().isPresent());
+    assertThat(result.getErrors().get(0).getSourceTemplate()).isPresent();
     assertThat(result.getErrors().get(0).getSourceTemplate().get())
       .isEqualTo("tags/importtag/errors/file-with-error.jinja");
   }
@@ -327,7 +327,7 @@ public class ImportTagTest extends BaseInterpretingTest {
     assertThat(result.getErrors().get(0).getMessage())
       .contains("Error in `tags/importtag/errors/file-with-error.jinja` on line 11");
 
-    assertThat(result.getErrors().get(0).getSourceTemplate().isPresent());
+    assertThat(result.getErrors().get(0).getSourceTemplate()).isPresent();
     assertThat(result.getErrors().get(0).getSourceTemplate().get())
       .isEqualTo("tags/importtag/errors/file-with-error.jinja");
   }
@@ -348,7 +348,7 @@ public class ImportTagTest extends BaseInterpretingTest {
     assertThat(result.getErrors().get(0).getMessage())
       .contains("Error in `tags/importtag/errors/macro-with-error.jinja` on line 12");
 
-    assertThat(result.getErrors().get(0).getSourceTemplate().isPresent());
+    assertThat(result.getErrors().get(0).getSourceTemplate()).isPresent();
     assertThat(result.getErrors().get(0).getSourceTemplate().get())
       .isEqualTo("tags/importtag/errors/macro-with-error.jinja");
   }

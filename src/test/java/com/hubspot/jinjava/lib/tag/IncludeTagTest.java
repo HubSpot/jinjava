@@ -170,7 +170,7 @@ public class IncludeTagTest extends BaseInterpretingTest {
     assertThat(result.getErrors().get(0).getMessage())
       .contains("Error in `tags/includetag/errors/error.html` on line 4");
 
-    assertThat(result.getErrors().get(0).getSourceTemplate().isPresent());
+    assertThat(result.getErrors().get(0).getSourceTemplate()).isPresent();
     assertThat(result.getErrors().get(0).getSourceTemplate().get())
       .isEqualTo("tags/includetag/errors/error.html");
   }
@@ -190,7 +190,7 @@ public class IncludeTagTest extends BaseInterpretingTest {
     assertThat(result.getErrors().get(0).getMessage())
       .contains("Error in `tags/includetag/errors/error.html` on line 4");
 
-    assertThat(result.getErrors().get(0).getSourceTemplate().isPresent());
+    assertThat(result.getErrors().get(0).getSourceTemplate()).isPresent();
     assertThat(result.getErrors().get(0).getSourceTemplate().get())
       .isEqualTo("tags/includetag/errors/error.html");
   }
