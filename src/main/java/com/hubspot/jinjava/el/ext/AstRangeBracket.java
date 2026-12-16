@@ -120,9 +120,11 @@ public class AstRangeBracket extends AstBracket {
     if (base.length() == 0) {
       return base;
     }
-    int startNum = intVal(property, 0, base.length(), bindings, context);
-    int endNum = intVal(rangeMax, base.length(), base.length(), bindings, context);
-    endNum = Math.min(endNum, base.length());
+    int startNum = Math.max(0, intVal(property, 0, base.length(), bindings, context));
+    int endNum = Math.min(
+      Math.max(0, intVal(rangeMax, base.length(), base.length(), bindings, context)),
+      base.length()
+    );
 
     if (startNum > endNum) {
       return "";
