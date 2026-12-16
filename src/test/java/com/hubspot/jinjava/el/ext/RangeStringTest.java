@@ -57,6 +57,17 @@ public class RangeStringTest {
   }
 
   @Test
+  public void testStringRangeNegativeOutOfRange() {
+    assertThat(jinjava.render("{{ theString[-400:3] }}", context)).isEqualTo("the");
+    assertThat(jinjava.render("{{ theString[-400:] }}", context))
+      .isEqualTo("theSimpleString");
+    assertThat(jinjava.render("{{ theString[-400:-6] }}", context))
+      .isEqualTo("theSimple");
+    assertThat(jinjava.render("{{ theString[-400:-300] }}", context)).isEmpty();
+    assertThat(jinjava.render("{{ theString[1:-400] }}", context)).isEmpty();
+  }
+
+  @Test
   public void testStringEmpty() {
     assertThat(jinjava.render("{{ emptyString[-1:0] }}", context)).isEmpty();
   }
