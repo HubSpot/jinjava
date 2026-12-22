@@ -357,31 +357,35 @@ public class ExtendedParser extends Parser {
 
   @Override
   protected AstNode cmp(boolean required) throws ScanException, ParseException {
-    AstNode v = add(required);
-    if (v == null) {
+    AstNode left = add(required);
+    if (left == null) {
       return null;
     }
+    List<AstBinary> comparisons = new ArrayList<>();
     while (true) {
+      AstBinary comparison;
       switch (getToken().getSymbol()) {
         case LT:
           consumeToken();
-          v = createAstBinary(v, add(true), AstBinary.LT);
+          comparison = createAstBinary(left, add(true), AstBinary.LT);
           break;
         case LE:
           consumeToken();
-          v = createAstBinary(v, add(true), AstBinary.LE);
+          comparison = createAstBinary(left, add(true), AstBinary.LE);
           break;
         case GE:
           consumeToken();
-          v = createAstBinary(v, add(true), AstBinary.GE);
+          comparison = createAstBinary(left, add(true), AstBinary.GE);
           break;
         case GT:
           consumeToken();
-          v = createAstBinary(v, add(true), AstBinary.GT);
+          comparison = createAstBinary(left, add(true), AstBinary.GT);
           break;
         case EXTENSION:
           if (getExtensionHandler(getToken()).getExtensionPoint() == ExtensionPoint.CMP) {
-            v = getExtensionHandler(consumeToken()).createAstNode(v, add(true));
+            comparison =
+              (AstBinary) getExtensionHandler(consumeToken())
+                .createAstNode(left, add(true));
             break;
           }
         default:
@@ -390,14 +394,24 @@ public class ExtendedParser extends Parser {
           ) {
             consumeToken(); // not
             consumeToken(); // in
-            v =
-              getExtensionHandler(CollectionNonMembershipOperator.TOKEN)
-                .createAstNode(v, add(true));
+            comparison =
+              (AstBinary) getExtensionHandler(CollectionNonMembershipOperator.TOKEN)
+                .createAstNode(left, add(true));
             break;
           }
+          return comparisons.isEmpty()
+            ? left
+            : comparisons.size() == 1
+              ? comparisons.get(0)
+              : createComparisonChain(comparisons);
       }
-      return v;
+      comparisons.add(comparison);
+      left = comparison.getChild(1);
     }
+  }
+
+  protected AstNode createComparisonChain(List<AstBinary> comparisons) {
+    return new AstComparisonChain(comparisons);
   }
 
   @Override

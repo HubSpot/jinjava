@@ -87,6 +87,16 @@ public class ExpressionResolverTest {
   }
 
   @Test
+  public void itResolvesChainedComparisons() {
+    context.put("n", 20);
+    assertThat(interpreter.resolveELExpression("0 < n < 10", -1))
+      .isEqualTo(Boolean.FALSE);
+    assertThat(interpreter.resolveELExpression("4 < 2 < 3", -1)).isEqualTo(Boolean.FALSE);
+    assertThat(interpreter.resolveELExpression("0 < 5 <= 10", -1))
+      .isEqualTo(Boolean.TRUE);
+  }
+
+  @Test
   public void itResolvesUntrimmedExprs() {
     context.put("foo", "bar");
     Object val = interpreter.resolveELExpression("  foo ", -1);
