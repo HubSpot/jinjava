@@ -85,6 +85,11 @@ public class EagerExtendedParser extends ExtendedParser {
   }
 
   @Override
+  protected AstNode createComparisonChain(List<AstBinary> comparisons) {
+    return new EagerAstComparisonChain(comparisons);
+  }
+
+  @Override
   protected AstBracket createAstBracket(
     AstNode base,
     AstNode property,
